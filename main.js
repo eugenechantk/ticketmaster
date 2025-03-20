@@ -74,16 +74,18 @@ const launchBrowsers = async () => {
               return;
             }
 
-            await page.goto("https://www.cityline.com/zh_HK/Events.html");
-            await page.waitForSelector("span.event-tag");
+            await page.goto(
+              "https://shows.cityline.com/tc/2025/jjlin20finallapinhk2025.html"
+            );
+            // await page.waitForSelector("span.event-tag");
 
-            // Click and wait for new page
-            await page
-              .locator('a:has(span.event-tag:text("伯大尼"))')
-              .first()
-              .click();
+            // // Click and wait for new page
+            // await page
+            //   .locator('a:has(span.event-tag:text("伯大尼"))')
+            //   .first()
+            //   .click();
 
-            // Update step after successful navigation
+            // // Update step after successful navigation
             browsers.get(i).step = STEPS.NAVIGATED_TO_EVENT_PAGE;
           },
           {
@@ -117,7 +119,7 @@ const launchBrowsers = async () => {
           },
           {
             actionName: STEPS.NAVIGATED_TO_QUEUE,
-            timeout: 3000,
+            timeout: 800,
             page: (await context.pages())[context.pages().length - 1],
           }
         );
